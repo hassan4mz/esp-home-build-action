@@ -17,7 +17,7 @@ jobs:
       - name: Compile ESPHome YAML
         uses: esphome/build-action@v6
         with:
-          yaml-file: "*.yaml"
+          yaml-file: "bedroom.yaml,bedroom-out.yaml,store-room.yaml"
 
       - name: Upload firmware
         uses: actions/upload-artifact@v4
