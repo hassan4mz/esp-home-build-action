@@ -1,0 +1,58 @@
+esphome:
+  name: "bedroom-out"
+  friendly_name: "bedroom-out"
+  name_add_mac_suffix: false
+esp8266:
+  board: esp01_1m
+ 
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+
+ota:
+  platform: esphome
+  password: "8f2eb4335eba76a35c638f619778b6ec"
+web_server:
+  port: 80
+wifi:
+  ssid: "HFA"
+  password: "@hfa@123"
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Laundry-Out Fallback Hotspot"
+    password: "123123321"
+  fast_connect: "true"
+
+captive_portal:
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO0
+      mode: INPUT_PULLUP
+      inverted: true
+    id: button_1
+    on_press:
+      then:
+        - light.toggle: light_1
+
+  - platform: status
+    name: "bed-out Status"
+
+output:
+  - platform: gpio
+    pin: GPIO12
+    id: relay_1
+
+light:
+  - platform: binary
+    name: "bed-out"
+    id: light_1
+    output: relay_1
+
+status_led:
+  pin:
+    number: GPIO13
+    inverted: yes
