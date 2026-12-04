@@ -10,7 +10,9 @@ logger:
 
 # Enable Home Assistant API
 api:
-
+  encryption:
+    key: !secret encryption_key
+  
 ota:
   platform: esphome
   password: "8f2eb4335eba76a35c638f619778b6ec"
